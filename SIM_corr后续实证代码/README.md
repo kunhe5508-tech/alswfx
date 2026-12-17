@@ -3,8 +3,6 @@
 ## 1. 代码范围
 
 本目录对应论文中独立单因子十分组回测、年度绩效分析及多因子模型构建与回测部分。
-前置的数据下载、基础因子构建及 SIM_corr 构建不在本次提交范围内。
-本次提交保留原有分析及回测实现，不重新设定因子或交易规则。
 
 | 文件 | 用途 |
 |---|---|
@@ -17,27 +15,22 @@
 
 ## 2. 运行环境
 
-建议 Python 3.10 或以上。安装依赖：
+建议 Python 3.10 或以上。
 
-```cmd
-pip install -r requirements.txt
-```
 
 ## 3. 数据和目录
 
-将本压缩包内容合并到原实验项目根目录（保留已有原始数据和结果）。
-以下是运行所需的目录结构，标注“已有”的数据由前置实验提供，不包含在本次代码包中；单因子 results 可通过本包中的分组回测生成。
+以下是运行所需的目录结构，标注“已有”的数据由前置实验提供。
 
 ```text
 项目根目录/
-├── requirements.txt
 ├── single_factor_evaluation/
 │   ├── evaluate_sim_corr.py
 │   ├── evaluation_config.json
 │   ├── annual_factor_analysis.py
 │   ├── factor/
 │   │   └── SIM_corr_K_20.csv             # 已有：独立单因子输入
-│   └── results/                         # 分组回测生成（也可复用已有结果）
+│   └── results/                  
 │       ├── latest_successful_run.txt
 │       └── run_.../
 │           └── W/
@@ -48,7 +41,7 @@ pip install -r requirements.txt
 │   ├── prepare_style_panels.py
 │   ├── fetch_data.py
 │   └── data/
-│       ├── index_000300_daily.csv         # 已有：价格指数
+│       ├── hs300_total_return_daily.csv         # 已有：价格指数
 │       └── factors/
 │           ├── settings.json
 │           └── SIM_corr_K_20.csv          # 已有
@@ -72,10 +65,9 @@ pip install -r requirements.txt
 
 ## 4. 独立单因子十分组回测
 
-在项目根目录打开 Windows CMD，进入 single_factor_evaluation：
+
 
 ```cmd
-cd single_factor_evaluation
 python evaluate_sim_corr.py check --root "."
 python evaluate_sim_corr.py run --root "."
 ```
