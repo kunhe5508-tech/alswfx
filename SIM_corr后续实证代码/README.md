@@ -9,12 +9,10 @@
 | 文件 | 用途 |
 |---|---|
 | single_factor_evaluation/evaluate_sim_corr.py | 独立 SIM_corr 因子 IC 检验及十分组回测，输出费用前后组合收益与净值 |
-| single_factor_evaluation/evaluation_config.json | 独立单因子分组回测配置 |
 | single_factor_evaluation/annual_factor_analysis.py | 根据已有十分组周收益，统计 G10 的年度收益、波动率、夏普比率、最大回撤、指数收益和超额收益 |
 | multifactor_model/multifactor_backtest.py | 构建 Size+BP 基准模型及 Size+BP+SIM_corr 研究模型，进行周频回测、绩效对比、年度收益及显著性检验 |
 | multifactor_model/prepare_style_panels.py | 可选：将分交易所的原始市值和 PB 宽表合并为信号日宽表 |
 | multifactor_model/fetch_data.py | 可选：补齐缺失的 Tushare 行情缓存（需要账号权限和环境变量中的 Token） |
-| multifactor_model/data/factors/settings.json | SIM_corr 因子构建参数及口径说明 |
 | requirements.txt | Python 依赖 |
 
 ## 2. 运行环境
