@@ -63,9 +63,11 @@
 
 
 ```cmd
+cd single_factor_evaluation
 python evaluate_sim_corr.py check --root "."
 python evaluate_sim_corr.py run --root "."
 ```
+
 
 check 仅核验输入文件与日期覆盖；确认检查通过后再运行 run。
 显式指定 --root "." 可避免脚本原有的 Windows 绝对路径默认值影响其他电脑。
