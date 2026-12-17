@@ -35,8 +35,6 @@
 │               └── 02_groups/group_returns_net.csv
 ├── multifactor_model/
 │   ├── multifactor_backtest.py
-│   ├── prepare_style_panels.py
-│   ├── fetch_data.py
 │   └── data/
 │       ├── hs300_total_return_daily.csv         # 已有：价格指数
 │       └── factors/
