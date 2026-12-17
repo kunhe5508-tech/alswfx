@@ -59,51 +59,22 @@
 若文件存放在其他位置，可通过对应命令行参数指定。
 
 ## 4. 独立单因子十分组回测
-
-
-
 ```cmd
 cd single_factor_evaluation
-python evaluate_sim_corr.py check --root "."
 python evaluate_sim_corr.py run --root "."
 ```
 
-
-check 仅核验输入文件与日期覆盖；确认检查通过后再运行 run。
-显式指定 --root "." 可避免脚本原有的 Windows 绝对路径默认值影响其他电脑。
-若因子文件不在默认 factor/ 目录，可追加
-`--factor-file "../multifactor_model/data/factors/SIM_corr_K_20.csv"`
-（相对于 --root 目录解析）。
-
-随包 evaluation_config.json 按用户实际成功运行记录设置：
-计划起点2015-01-01、参考终点2024-10-31、数据截止2024-09-30、
-周频、最小股票数500、卖出费率0.3%、买入费率0、Newey--West 滞后4期。
-最小股票数由早期配置的10调整为已有成功运行记录中的500，
-其余计算逻辑保留原脚本。实际有效样本以因子及筛选结果为准；
-已有成功运行记录为2015-08-28首个信号日至2024-09-30最后估值日，共464期。
-
 各信号日根据 SIM_corr 从低到高划分 G01--G10，按目标等权构建组合，
 采用相同的交易约束与交易费用，输出费用前和费用后表现。
-程序新建 results/run_.../W/，完成后更新 latest_successful_run.txt，不覆盖旧结果。
+结果保存在 `single_factor_evaluation/results/run_*/W/02_groups/` 目录下
+主要包括：
 
-主要输出：
-
-| 文件（W/ 下） | 含义 |
-|---|---|
-| 01_ic/ic_summary.csv | IC 与 RankIC 检验汇总 |
-| 02_groups/group_summary.csv | 十组收益及风险指标（论文表格选取 net 行） |
-| 02_groups/group_returns_net.csv | 扣除卖出费用后的周度收益 |
-| 02_groups/group_nav_net.csv | 十组累计净值 |
-| 02_groups/group_nav_net.png | 十组累计净值曲线 |
-| 00_audit/sample_and_schedule.csv | 调仓日期与样本审计（年度分析所需） |
-
-原脚本还会生成 03_long_short/ 理论多空诊断结果；
-论文若不报告该部分，可不引用其输出，不影响分组回测与年度分析。
-本次独立脚本为非中性化周频版本，不应与其他月频或中性化版本的结果混用。
+- `group_summary.csv`：十分组绩效汇总；
+- `group_returns_net.csv`：扣除交易费用后的周度收益；
+- `group_nav_net.csv`：扣除交易费用后的累计净值；
+- `group_nav_net.png`：十分组累计净值曲线。
 
 ## 5. 年度绩效分析
-
-完成上一步 run 后，在 single_factor_evaluation 目录运行（若从项目根目录开始则先 cd single_factor_evaluation）：
 
 ```cmd
 python annual_factor_analysis.py --group G10 --index-file "..\multifactor_model\data\index_000300_daily.csv"
@@ -160,18 +131,4 @@ check 检查输入与调仓日期；确认无缺失后执行 run。
 | figures/drawdown.png | 最大回撤相关曲线 |
 | figures/relative_nav.png | 相对净值曲线 |
 
-多因子主程序同时生成共同样本上的分组收益和 IC 等辅助结果，
-它们与独立单因子回测并非同一个样本口径，不能直接混用。
 
-## 7. 指数口径和结果复现说明
-
-本次整理的多因子脚本明确要求沪深300价格指数（000300.SH），
-不包含现金分红再投资。不得将 H00300.CSI 数据改名或改代码标签作为价格指数输入。
-策略采用复权价格，两种收益口径存在差异。两个多因子模型之间的直接比较不依赖市场指数。
-
-已归档的多因子样本为463期；基准模型及研究模型的年化收益率约为15.00%和18.19%，
-价格指数年化收益率约为1.16%。上述数值用于核对该归档版本，而非保证所有不同数据版本都得到相同结果。
-如需使用全收益指数，应另行修改并验证指数处理代码、重算指数相关指标，再更新论文口径。
-
-本代码包不含大体量原始行情、因子 CSV 或历史回测结果；
-完整复现需要原项目的数据和缓存。未重新获取或修改任何历史行情。
