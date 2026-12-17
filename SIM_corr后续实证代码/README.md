@@ -112,9 +112,7 @@ python multifactor_backtest.py run --project ".." --mv "..\factor_data\mv.csv" -
 ```
 
 check 检查输入与调仓日期；确认无缺失后执行 run。
-若缺少数据，可从原实验缓存补齐；可选 fetch 阶段采用与 check 相同的参数，
-需自行设置 TUSHARE_TOKEN 环境变量，且仅在确有缺失时调用。
-已有 mv.csv 和 pb_lf.csv 时无需运行 prepare_style_panels.py。
+
 
 主要输出位于 results/reproduce/：
 
